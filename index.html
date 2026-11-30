@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neural Test Execution Time Estimator</title>
+    <style>
+        body {
+            background-color: #1e1e1e;
+            color: #d4d4d4;
+            font-family: 'Courier New', Courier, monospace;
+            margin: 0;
+            padding: 20px;
+        }
+        textarea, button, pre {
+            background-color: #282828;
+            border: 1px solid #3e3e3e;
+            color: #d4d4d4;
+            padding: 10px;
+            margin: 10px 0;
+            width: 100%;
+        }
+        button {
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h1>Neural Test Execution Time Estimator</h1>
+    <textarea id="input" rows="10" cols="50">
+[
+    {"complexity": 2, "telemetry": 1.5},
+    {"complexity": 3, "telemetry": 2.0},
+    {"complexity": 2.5, "telemetry": 1.8},
+    {"complexity": 3.5, "telemetry": 2.2}
+]
+    </textarea>
+    <button id="run">Run</button>
+    <pre id="output"></pre>
+
+    <script>
+        function predictExecutionTime(scriptComplexity, historicalTelemetry) {
+            return scriptComplexity * historicalTelemetry * 0.1;
+        }
+
+        function calculateAverageComplexity(testCases) {
+            return testCases.reduce((sum, testCase) => sum + testCase.complexity, 0) / testCases.length;
+        }
+
+        function calculateAverageTelemetry(testCases) {
+            return testCases.reduce((sum, testCase) => sum + testCase.telemetry, 0) / testCases.length;
+        }
+
+        function demo() {
+            const testCases = JSON.parse(document.getElementById('input').value);
+            const avgComplexity = calculateAverageComplexity(testCases);
+            const avgTelemetry = calculateAverageTelemetry(testCases);
+            const predictedTime = predictExecutionTime(avgComplexity, avgTelemetry);
+            return {
+                average_complexity: avgComplexity,
+                average_telemetry: avgTelemetry,
+                predicted_time: predictedTime
+            };
+        }
+
+        document.getElementById('run').addEventListener('click', () => {
+            const result = demo();
+            document.getElementById('output').textContent = JSON.stringify(result, null, 2);
+        });
+
+        window.onload = () => {
+            const result = demo();
+            document.getElementById('output').textContent = JSON.stringify(result, null, 2);
+        };
+    </script>
+</body>
+</html>
